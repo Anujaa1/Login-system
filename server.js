@@ -1,6 +1,7 @@
 const express=require('express');
 const app=express();
 app.use(express.json());
+const pool=require('/db')
 
 const bcrypt=require('bcrypt')
 app.use(express.static('public'))

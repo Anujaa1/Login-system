@@ -11,13 +11,14 @@ app.get('/',(_req,res)=>{
 
 app.post("/register",async(req,res)=>{//now async will wait for password to ba hashed
     const {name,email,password}=req.body;
+    console.log("Registration request received:", email);
     try{
         //to check exixting email
-        const exixting=await pool.query(
+        const existing=await pool.query(
             'SELECT id FROM users WHERE email= $1',
             [email]
         );
-        if (exixting.rows.length > 0){
+        if (existing.rows.length > 0){
             return res.status(400).json({message :'Already have account'});
         }
     

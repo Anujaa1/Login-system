@@ -1,5 +1,5 @@
 const userform=document.getElementById('userform')
-form.addEventListener("signin",async(e)=>{
+userform.addEventListener("submit",async(e)=>{
     e.preventDefault();
     const formData=new FormData(e.target);
     const data=Object.fromEntries(formData.entries());
@@ -11,6 +11,13 @@ form.addEventListener("signin",async(e)=>{
             },
             body: JSON.stringify(data)
         })
+        const result=await response.json();
+        if(response.ok){
+            alert("Login Successful");
+            window.location.href="dashboard.html" ;
+               }else{
+                alert(result.message);
+               }
     }
     catch(error){
         console.error("Error",error)

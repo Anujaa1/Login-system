@@ -13,7 +13,7 @@ userform.addEventListener("submit",async(e)=>{
         })
         const result=await response.json();
         if(response.ok){
-            alert("Login Successful");
+            sessionStorage.setItem("username",result.username);
             window.location.href="dashboard.html" ;
                }else{
                 alert(result.message);

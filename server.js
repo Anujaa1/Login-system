@@ -43,7 +43,7 @@ app.post("/signin",async(req,res)=>{
     const{email,plainpassword}=req.body
     try{
     const result=await pool.query(
-        'SELECT id , password FROM users WHERE email=$1',[email]
+        'SELECT id ,name, password FROM users WHERE email=$1',[email]
 );
 if(result.rows.length===0){
     return res.status(400).json({
@@ -62,7 +62,8 @@ if(result.rows.length===0){
  }
  res.status(200).json({
     message:"Login successful",
-    userID:result.rows[0].id
+    userID:result.rows[0].id,
+    username: result.rows[0].name
  });
 
 }catch(error){
